@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario de Chaquetas - SOSAKIDS</title>
+    <style>
+        body {
+            background-color: #fde6f2; /* Rosa pastel */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #f3d3f7;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #c27ed8;
+        }
+
+        header h1 {
+            color: #822fa5; /* Morado */
+            margin: 0 auto;
+            font-size: 32px;
+        }
+
+        header img {
+            height: 80px;
+        }
+
+        .nav-buttons {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .nav-buttons a button {
+            background-color: #8e44ad;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .nav-buttons a button:hover {
+            background-color: #732d91;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 90%;
+            background-color: white;
+        }
+
+        table, th, td {
+            border: 1px solid #d195d7;
+        }
+
+        th {
+            background-color: #eecafa;
+            color: #5c2e83;
+            padding: 10px;
+        }
+
+        td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        td button {
+            background-color: #9b59b6;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        td button:hover {
+            background-color: #884ea0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c2c2c;
+            color: white;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        footer div {
+            margin: 10px;
+        }
+
+        footer h3 {
+            color: #b19cd9; /* Morado claro */
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #b19cd9;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-logo img {
+            height: 80px;
+        }
+
+        .social-icons img,
+        .payment-icons img {
+            height: 35px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .copyright {
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo SOSAKIDS">
+        <h1>SOSAKIDS - Inventario de Chaquetas</h1>
+        <div style="width: 60px;"></div>
+    </header>
+
+    <div class="nav-buttons">
+        <a href="/agregar"><button>Agregar Producto</button></a>
+        <a href="/registrar_venta"><button>Registrar Venta</button></a>
+        <a href="/ventas"><button>Ver Ventas</button></a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Color</th>
+                <th>Tipo</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+                <th>Tallas</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td>{{ producto.id_producto }}</td>
+                <td>{{ producto.nombre }}</td>
+                <td>{{ producto.color }}</td>
+                <td>{{ producto.tipo }}</td>
+                <td>{{ producto.cantidad }}</td>
+                <td>${{ "%.2f"|format(producto.precio_unitario) }}</td>
+                <td><a href="/tallas/{{ producto.id_producto }}"><button>Ver Tallas</button></a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo SOSAKIDS">
+        </div>
+
+        <div>
+            <h3>SOSAKIDS</h3>
+            <p>Ubicación: Calle 10 #11 - 54<br>
+               Segundo piso<br>
+               Local 23</p>
+        </div>
+
+        <div>
+            <h3>ATENCIÓN AL CLIENTE</h3>
+            <p>WhatsApp: 3160492312<br>
+               Correo: <a href="mailto:sosakidsmoda@gmail.com">sosakidsmoda@gmail.com</a><br>
+               <a href="#">Política de Datos</a></p>
+        </div>
+
+        <div>
+            <h3>SÍGUENOS EN:</h3>
+            <div class="social-icons">
+                <img src="{{ url_for('static', filename='img/facebook.png') }}" alt="Facebook">
+                <img src="{{ url_for('static', filename='img/youtube.png') }}" alt="YouTube">
+                <img src="{{ url_for('static', filename='img/instagram.png') }}" alt="Instagram">
+            </div>
+            <h3>Haz tus compras con estos Medios de Pago</h3>
+            <div class="payment-icons">
+                <img src="{{ url_for('static', filename='img/nequi.jpg') }}" alt="Nequi">
+                <img src="{{ url_for('static', filename='img/daviplata.png') }}" alt="Daviplata">
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2025 SOSAKIDS | Todos los derechos reservados.
+        </div>
+    </footer>
+
+</body>
+</html>
